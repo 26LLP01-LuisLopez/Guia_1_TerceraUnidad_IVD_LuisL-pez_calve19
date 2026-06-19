@@ -1,0 +1,37 @@
+﻿internal class Program
+{
+    private static void Main(string[] args)
+    {
+        int[] numeros = new int[15];
+        bool repetido = false;
+        Console.WriteLine("Ingrese 15 números enteros:");
+        for (int i = 0; i < 15; i++)
+        {
+            Console.Write("Número " + (i + 1) + ": ");
+            numeros[i] = int.Parse(Console.ReadLine());
+        }
+        for (int i = 0; i < 15; i++)
+        {
+            for (int j = i + 1; j < 15; j++)
+            {
+                if (numeros[i] == numeros[j])
+                {
+                    repetido = true;
+                    break;
+                }
+            }
+            if (repetido)
+                break;
+        }
+        if (repetido)
+        {
+            Console.WriteLine("\nSí existe al menos un número repetido.");
+        }
+        else
+        {
+            Console.WriteLine("\nNo existen números repetidos.");
+        }
+
+        Console.WriteLine("\nPresione una tecla para salir...");
+    }
+}
